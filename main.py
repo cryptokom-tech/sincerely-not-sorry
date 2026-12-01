@@ -14,6 +14,8 @@ def main():
     assert written == ENTRY, "entry.txt mismatch"
     assert 1 <= len(written) <= 200, "gate: length"
     assert written.strip(), "gate: whitespace only"
+    assert "\n" not in written and "\r" not in written, "gate: single line"
+    assert written.endswith(".") and written.count(".") == 1, "gate: one sentence"
 
 
 if __name__ == "__main__":
